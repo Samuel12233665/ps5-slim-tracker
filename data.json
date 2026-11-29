@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-11-29 23:41",
-  "prev_updated_at": "2026-11-29 23:35",
+  "updated_at": "2026-11-29 23:48",
+  "prev_updated_at": "2026-11-29 23:41",
   "model": "PS5 Slim 數位版 (CFI-2118B01 / 825GB)",
   "msrp": 4257,
   "items": [
     {
       "store": "Sony Store 官方網店",
-      "type": "官方直營",
+      "type": "官方直營 (數位版)",
       "status": "❌ 暫時無貨 / 假現貨過濾",
       "is_available": false,
       "price": null,
@@ -18,7 +18,20 @@
       "note": ""
     },
     {
-      "store": "豐澤 Fortress",
+      "store": "PlayStation 香港官網",
+      "type": "官方購買入口",
+      "status": "官方零售商列表入口",
+      "is_available": false,
+      "price": null,
+      "prev_price": null,
+      "msrp": 4257,
+      "premium": null,
+      "last_diff": null,
+      "url": "https://www.playstation.com/zh-hant-hk/ps5/buy-now/",
+      "note": ""
+    },
+    {
+      "store": "豐澤 Fortress (數位版)",
       "type": "大型連鎖 (網購/門市)",
       "status": "❌ 暫時無貨 / 假現貨過濾",
       "is_available": false,
@@ -31,14 +44,40 @@
       "note": ""
     },
     {
+      "store": "豐澤 Fortress (光碟版對照)",
+      "type": "大型連鎖 (光碟版參考)",
+      "status": "❌ 暫時無貨 / 假現貨過濾",
+      "is_available": false,
+      "price": null,
+      "prev_price": null,
+      "msrp": 4257,
+      "premium": null,
+      "last_diff": null,
+      "url": "https://www.fortress.com.hk/zh-hk/product/playstation-5-ps5-slim-%E5%85%89%E7%A2%9F%E7%89%88%E4%B8%BB%E6%A9%9F-1tb-cfi-2118a01/p/BP_13989356?variant=13989356",
+      "note": ""
+    },
+    {
+      "store": "百老匯 Broadway",
+      "type": "大型連鎖 (搜尋頁實時抓價)",
+      "status": "❌ 暫時無貨 / 假現貨過濾",
+      "is_available": false,
+      "price": null,
+      "prev_price": null,
+      "msrp": 4257,
+      "premium": null,
+      "last_diff": null,
+      "url": "https://www.broadwaylifestyle.com/hk_tc/catalogsearch/result/?q=PlayStation+5+Slim",
+      "note": ""
+    },
+    {
       "store": "友和 YOHO",
       "type": "大型連鎖 (網購/門市)",
       "status": "❌ 暫時無貨 / 假現貨過濾",
       "is_available": false,
-      "price": 5780,
+      "price": null,
       "prev_price": 5780,
       "msrp": 4257,
-      "premium": 1523,
+      "premium": null,
       "last_diff": 0,
       "url": "https://www.yohohongkong.com/zh-hk/product/400737-%E7%B4%A2%E5%B0%BC-Sony-PlayStation-5-Slim-%E6%95%B8%E4%BD%8D%E7%89%88%E9%81%8A%E6%88%B2%E4%B8%BB%E6%A9%9F-CFI-2118B01-825GB-%E6%96%B0%E5%8C%85%E8%A3%9D-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8",
       "note": ""
@@ -68,6 +107,21 @@
       "last_diff": null,
       "url": "https://www.price.com.hk/product.php?p=602970",
       "note": ""
+    }
+  ],
+  "history": [
+    {
+      "time": "2026-11-29 23:48",
+      "prices": {
+        "Sony Store 官方網店": null,
+        "PlayStation 香港官網": null,
+        "豐澤 Fortress (數位版)": null,
+        "豐澤 Fortress (光碟版對照)": null,
+        "百老匯 Broadway": null,
+        "友和 YOHO": null,
+        "OpenShop (2000Fun)": 5230,
+        "Price.com.hk (行貨最低價參考)": null
+      }
     }
   ]
 }
