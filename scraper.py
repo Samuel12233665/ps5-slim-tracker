@@ -9,15 +9,33 @@ MSRP = 4257  # PS5 Slim 數位版 (CFI-2118B01) 香港官方建議零售價
 TARGETS = [
     {
         "store": "Sony Store 官方網店",
-        "type": "官方直營",
+        "type": "官方直營 (數位版)",
         "url": "https://www.sony.com.hk/product/details/productpage.jsp?modelCode=27446186&lang=zh",
         "in_keywords": ["加入購物車", "立即購買", "訂購"]
     },
     {
-        "store": "豐澤 Fortress",
+        "store": "PlayStation 香港官網",
+        "type": "官方購買入口",
+        "url": "https://www.playstation.com/zh-hant-hk/ps5/buy-now/",
+        "in_keywords": ["立即購買", "網上購買", "Buy now"]
+    },
+    {
+        "store": "豐澤 Fortress (數位版)",
         "type": "大型連鎖 (網購/門市)",
         "url": "https://www.fortress.com.hk/zh-hk/product/playstation-5-ps5-slim-%E6%95%B8%E4%BD%8D%E7%89%88%E4%B8%BB%E6%A9%9F-825gb-cfi-2118b01/p/BP_13989348?variant=13989348",
         "in_keywords": ["加入購物車"]
+    },
+    {
+        "store": "豐澤 Fortress (光碟版對照)",
+        "type": "大型連鎖 (光碟版參考)",
+        "url": "https://www.fortress.com.hk/zh-hk/product/playstation-5-ps5-slim-%E5%85%89%E7%A2%9F%E7%89%88%E4%B8%BB%E6%A9%9F-1tb-cfi-2118a01/p/BP_13989356?variant=13989356",
+        "in_keywords": ["加入購物車"]
+    },
+    {
+        "store": "百老匯 Broadway",
+        "type": "大型連鎖 (搜尋頁實時抓價)",
+        "url": "https://www.broadwaylifestyle.com/hk_tc/catalogsearch/result/?q=PlayStation+5+Slim",
+        "in_keywords": ["加入購物車", "立即購買", "Add to Cart"]
     },
     {
         "store": "友和 YOHO",
@@ -41,7 +59,7 @@ TARGETS = [
 
 def extract_price(text):
     matches = re.findall(r'(?:HK\$|\$)\s*([3-9],\d{3}|[3-9]\d{3})', text)
-    prices = [int(m.replace(',', '')) for m in matches if 3500 <= int(m.replace(',', '')) <= 9999]
+    prices = [int(m.replace(',', '')) for m in matches if 3800 <= int(m.replace(',', '')) <= 8999]
     if not prices:
         return None
     return min(prices)
@@ -50,14 +68,16 @@ def main():
     hk_tz = timezone(timedelta(hours=8))
     now_str = datetime.now(hk_tz).strftime("%Y-%m-%d %H:%M")
 
-    # 讀取前一次抓到的價格與上次更新時間
     prev_records = {}
     prev_updated_at = None
+    history = []
+
     if os.path.exists("data.json"):
         try:
             with open("data.json", "r", encoding="utf-8") as f:
                 old_data = json.load(f)
                 prev_updated_at = old_data.get("updated_at")
+                history = old_data.get("history", [])
                 for item in old_data.get("items", []):
                     prev_records[item["store"]] = {
                         "price": item.get("price"),
@@ -68,6 +88,8 @@ def main():
             pass
 
     results = []
+    snapshot_prices = {}
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
@@ -84,13 +106,16 @@ def main():
 
             try:
                 page.goto(target["url"], wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(4000)
+                page.wait_for_timeout(4500)
 
                 body_text = page.inner_text("body")
                 price = extract_price(body_text)
 
                 if target["store"].startswith("Price.com.hk"):
                     status = "參考格價 (請留意店舖條款)"
+                    is_available = True if price else False
+                elif target["store"].startswith("PlayStation"):
+                    status = "官方零售商列表入口"
                     is_available = True if price else False
                 else:
                     has_active_btn = False
@@ -102,7 +127,7 @@ def main():
                             if btn.is_visible():
                                 disabled = btn.get_attribute("disabled")
                                 cls = (btn.get_attribute("class") or "").lower()
-                                if disabled is None and "disabled" not in cls and "sold" not in cls:
+                                if disabled is None and "disabled" not in cls and "sold" not in cls and "out" not in cls:
                                     has_active_btn = True
                                     break
                         if has_active_btn:
@@ -120,7 +145,6 @@ def main():
             finally:
                 page.close()
 
-            # 對比「上一次成功抓到的價格」計算每次刷新的升跌
             prev_info = prev_records.get(target["store"], {})
             last_recorded_price = prev_info.get("price")
 
@@ -132,6 +156,7 @@ def main():
                 last_diff = prev_info.get("last_diff") if price is None else None
 
             premium = (price - MSRP) if price is not None else None
+            snapshot_prices[target["store"]] = price
 
             results.append({
                 "store": target["store"],
@@ -149,12 +174,20 @@ def main():
 
         browser.close()
 
+    # 寫入本次時間點到歷史走勢紀錄（保留最近 120 次刷新點）
+    history.append({
+        "time": now_str,
+        "prices": snapshot_prices
+    })
+    history = history[-120:]
+
     output = {
         "updated_at": now_str,
         "prev_updated_at": prev_updated_at,
         "model": "PS5 Slim 數位版 (CFI-2118B01 / 825GB)",
         "msrp": MSRP,
-        "items": results
+        "items": results,
+        "history": history
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
