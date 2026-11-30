@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30 18:14",
-  "prev_updated_at": "2026-11-30 17:55",
+  "updated_at": "2026-12-01 00:04",
+  "prev_updated_at": "2026-11-30 18:14",
   "model": "PS5 Slim 數位版 (CFI-2118B01 / 825GB)",
   "msrp": 4257,
   "items": [
@@ -151,6 +151,19 @@
     },
     {
       "time": "2026-11-30 18:14",
+      "prices": {
+        "Sony Store 官方網店": null,
+        "PlayStation 香港官網": null,
+        "豐澤 Fortress (數位版)": null,
+        "豐澤 Fortress (光碟版對照)": null,
+        "百老匯 Broadway": null,
+        "友和 YOHO": null,
+        "OpenShop (2000Fun)": 5230,
+        "Price.com.hk (行貨最低價參考)": null
+      }
+    },
+    {
+      "time": "2026-12-01 00:04",
       "prices": {
         "Sony Store 官方網店": null,
         "PlayStation 香港官網": null,
