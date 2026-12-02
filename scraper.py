@@ -57,12 +57,20 @@ TARGETS = [
     }
 ]
 
-def extract_price(text):
-    matches = re.findall(r'(?:HK\$|\$)\s*([3-9],\d{3}|[3-9]\d{3})', text)
-    prices = [int(m.replace(',', '')) for m in matches if 3800 <= int(m.replace(',', '')) <= 8999]
+def extract_price(text, min_p=4200, max_p=12999, prefer_first_in_range=False):
+    # 支援 HK$5,580-6,980 或 HK$5,580 ~ 6,980 等連字號價格區間
+    range_matches = re.findall(r'(?:HK\$|\$)\s*([3-9],\d{3}|1[0-2],\d{3}|[3-9]\d{3})\s*[-~–—]\s*([3-9],\d{3}|1[0-2],\d{3}|[3-9]\d{3})', text)
+    for low_s, high_s in range_matches:
+        low_v = int(low_s.replace(',', ''))
+        high_v = int(high_s.replace(',', ''))
+        if min_p <= low_v <= max_p:
+            return low_v if prefer_first_in_range else min(low_v, high_v)
+
+    matches = re.findall(r'(?:HK\$|\$)\s*([3-9],\d{3}|1[0-2],\d{3}|[3-9]\d{3})', text)
+    prices = [int(m.replace(',', '')) for m in matches if min_p <= int(m.replace(',', '')) <= max_p]
     if not prices:
         return None
-    return min(prices)
+    return prices[0] if prefer_first_in_range else min(prices)
 
 def main():
     hk_tz = timezone(timedelta(hours=8))
