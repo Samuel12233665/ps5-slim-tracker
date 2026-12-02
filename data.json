@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02 23:56",
-  "prev_updated_at": "2026-12-02 21:31",
+  "updated_at": "2026-12-03 07:03",
+  "prev_updated_at": "2026-12-02 23:56",
   "model": "PS5 Slim 數位版 (CFI-2118B01 / 825GB)",
   "msrp": 4257,
   "items": [
@@ -62,10 +62,10 @@
       "status": "❌ 暫時無貨 / 假現貨過濾",
       "is_available": false,
       "price": 10980,
-      "prev_price": null,
+      "prev_price": 10980,
       "msrp": 4257,
       "premium": 6723,
-      "last_diff": null,
+      "last_diff": 0,
       "url": "https://www.broadwaylifestyle.com/hk_tc/catalogsearch/result/?q=PlayStation+5+Slim",
       "note": ""
     },
@@ -255,6 +255,19 @@
     },
     {
       "time": "2026-12-02 23:56",
+      "prices": {
+        "Sony Store 官方網店": null,
+        "PlayStation 香港官網": null,
+        "豐澤 Fortress (數位版)": null,
+        "豐澤 Fortress (光碟版對照)": null,
+        "百老匯 Broadway": 10980,
+        "友和 YOHO": 5780,
+        "OpenShop (2000Fun)": 5230,
+        "Price.com.hk (行貨最低價參考)": null
+      }
+    },
+    {
+      "time": "2026-12-03 07:03",
       "prices": {
         "Sony Store 官方網店": null,
         "PlayStation 香港官網": null,
