@@ -239,11 +239,22 @@
           </div>
         </div>
         <div class="btn-group">
-          <button id="refreshBtn" class="refresh-btn" onclick="triggerRefresh()">🔄 立即重新查價</button>
-          <button class="token-btn" onclick="resetToken()" title="重設本機儲存的 GitHub Token">🔑 重設 Token</button>
+          <button id="reloadBtn" class="refresh-btn" onclick="reloadData()">🔄 重新整理數據</button>
+          <button id="refreshBtn" class="token-btn" onclick="triggerRefresh()">⚡ 觸發雲端抓價</button>
         </div>
       </div>
       <div id="statusMsg" class="status-msg"></div>
+      <div id="tokenPanel" class="status-msg" style="margin-top:10px;">
+        <div style="margin-bottom:8px;font-weight:600;">⚡ 雲端即時抓價設定（免 Token 亦可直接使用 GitHub Actions）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a class="btn" href="https://github.com/Samuel12233665/ps5-slim-tracker/actions/workflows/daily.yml" target="_blank" rel="noopener">前往 GitHub Actions 手動執行</a>
+          <span style="color:#64748b;font-size:0.82rem;">或貼上 Fine-grained Token 啟用本頁一鍵觸發：</span>
+          <input id="tokenInput" type="password" class="search-input" placeholder="github_pat_..." style="min-width:220px;" />
+          <button class="refresh-btn" style="padding:7px 12px;font-size:0.83rem;" onclick="saveTokenAndRun()">儲存並觸發</button>
+          <button class="token-btn" style="padding:7px 10px;font-size:0.83rem;" onclick="resetToken()">清除 Token</button>
+          <button class="token-btn" style="padding:7px 10px;font-size:0.83rem;" onclick="document.getElementById('tokenPanel').style.display='none'">關閉</button>
+        </div>
+      </div>
     </div>
 
     <div id="model-grid" class="model-grid"></div>
@@ -312,22 +323,31 @@
       "#7c3aed", "#db2777", "#0891b2", "#475569"
     ];
 
-    function getToken() {
-      let token = localStorage.getItem(STORAGE_KEY);
-      if (!token) {
-        token = prompt("請貼上你的 GitHub Fine-grained Token（只會儲存在你目前瀏覽器本機，不會上傳至公開網頁）：");
-        if (token && token.trim()) {
-          localStorage.setItem(STORAGE_KEY, token.trim());
-          return token.trim();
-        }
-        return null;
-      }
-      return token;
+    function reloadData() {
+      const msg = document.getElementById("statusMsg");
+      msg.style.display = "block";
+      msg.textContent = "🔄 正在重新讀取最新數據...";
+      loadTable();
+      setTimeout(() => {
+        msg.textContent = "✅ 已重新讀取最新數據。";
+      }, 400);
+    }
+
+    function saveTokenAndRun() {
+      const val = document.getElementById("tokenInput").value.trim();
+      if (!val) return;
+      localStorage.setItem(STORAGE_KEY, val);
+      document.getElementById("tokenPanel").style.display = "none";
+      triggerRefresh();
     }
 
     function resetToken() {
       localStorage.removeItem(STORAGE_KEY);
-      alert("已清除本機儲存的 Token，下次點擊「立即重新查價」時可重新貼上。");
+      const inp = document.getElementById("tokenInput");
+      if (inp) inp.value = "";
+      const msg = document.getElementById("statusMsg");
+      msg.style.display = "block";
+      msg.textContent = "已清除本機儲存的 Token。";
     }
 
     function getModelStats(model) {
@@ -618,14 +638,15 @@
     async function triggerRefresh() {
       const btn = document.getElementById("refreshBtn");
       const msg = document.getElementById("statusMsg");
-      const token = getToken();
+      const panel = document.getElementById("tokenPanel");
+      const token = localStorage.getItem(STORAGE_KEY);
 
       if (!token) {
-        msg.style.display = "block";
-        msg.textContent = "⚠️ 未輸入 Token，已取消操作。";
+        panel.style.display = "block";
         return;
       }
 
+      panel.style.display = "none";
       btn.disabled = true;
       btn.textContent = "⏳ 正在啟動雲端查價...";
       msg.style.display = "block";
@@ -660,7 +681,7 @@
               clearInterval(timer);
               loadTable();
               btn.disabled = false;
-              btn.textContent = "🔄 立即重新查價";
+              btn.textContent = "⚡ 觸發雲端抓價";
               msg.textContent = `✅ 已更新至最新時間：${latest.updated_at}`;
               return;
             }
