@@ -404,7 +404,11 @@ def scrape_target(target, model_cfg, context=None):
         try:
             resp = page.goto(url, wait_until="domcontentloaded", timeout=40000)
             status_code = resp.status if resp else 0
-            page.wait_for_timeout(3500)
+            try:
+                page.wait_for_load_state("networkidle", timeout=8000)
+            except Exception:
+                pass
+            page.wait_for_timeout(2500)
             html = page.content()
         except Exception:
             status_code = 0
@@ -497,12 +501,17 @@ def main():
         playwright_ctx = sync_playwright().start()
         browser = playwright_ctx.chromium.launch(
             headless=True,
-            args=["--disable-blink-features=AutomationControlled"],
+            args=[
+                "--headless=new",
+                "--disable-blink-features=AutomationControlled",
+                "--no-sandbox",
+            ],
         )
         context = browser.new_context(
             user_agent=HEADERS["User-Agent"],
             locale="zh-HK",
             viewport={"width": 1366, "height": 768},
+            extra_http_headers={"Accept-Language": "zh-HK,zh;q=0.9,en;q=0.8"},
         )
         context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
 
