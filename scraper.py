@@ -136,7 +136,7 @@ MODELS = [
         "name": "PS5 Pro",
         "subtitle": "2TB (CFI-7022B01 / 7122B01)",
         "msrp": 6502,
-        "min_p": 5200,
+        "min_p": 6000,
         "max_p": 18000,
         "targets": [
             {
@@ -294,24 +294,33 @@ def parse_openshop(soup, page, min_p, max_p):
     if price and not (min_p <= price <= max_p):
         price = None
 
-    # Check Playwright visibility first if page is available
     is_available = False
+    status = "❌ 暫時無貨"
     if page is not None:
         try:
-            cart_btn = page.locator("#shopping_cart_btn, button:has-text('加入購物車')").first
-            out_btn = page.locator("#shopping_cart_btn3").first
-            out_visible = out_btn.count() > 0 and out_btn.is_visible()
-            cart_visible = cart_btn.count() > 0 and cart_btn.is_visible()
-            is_available = cart_visible and not out_visible
+            # Wait briefly for /Api/ProductStock to update button visibility
+            page.wait_for_timeout(1000)
+            out_btn = page.locator("#shopping_cart_btn3, #shopping_cart_btn4")
+            pre_btn = page.locator("#shopping_cart_btn2")
+            cart_btn = page.locator("#shopping_cart_btn")
+
+            out_vis = any(out_btn.nth(i).is_visible() for i in range(out_btn.count()))
+            pre_vis = pre_btn.count() > 0 and pre_btn.first.is_visible()
+            cart_vis = cart_btn.count() > 0 and cart_btn.first.is_visible()
+
+            if out_vis:
+                is_available = False
+                status = "❌ 暫時無貨"
+            elif pre_vis:
+                is_available = False
+                status = "⏳ 商品預購"
+            elif cart_vis:
+                is_available = True
+                status = "✅ 真現貨 (可落單/自取)"
         except Exception:
             is_available = False
-    else:
-        # Static HTML fallback: inspect inline script state if present
-        html_str = str(soup)
-        if "product_state === 3" in html_str or "缺貨中" in html_str:
-            is_available = False
+            status = "❌ 暫時無貨"
 
-    status = "✅ 真現貨 (可落單/自取)" if is_available else "❌ 暫時無貨"
     return price, is_available, status, ""
 
 
@@ -352,30 +361,21 @@ def parse_generic(soup, page, target, min_p, max_p):
     if price is not None:
         return price, is_avail, status, note
 
-    body_text = soup.get_text(" ")
-    price = extract_price_from_text(body_text, min_p, max_p)
+    # Only inspect primary product container to avoid grabbing recommended/accessory prices or buttons
+    container = soup.select_one(
+        ".product-info-main, .product-detail, .pdp-main, #product-main, main"
+    )
+    if container is None:
+        return None, False, "🔗 請點擊直達頁面查看", "未找到標準商品區塊"
 
-    has_active_btn = False
-    if page is not None:
-        for kw in target.get("in_keywords", ["加入購物車", "立即購買"]):
-            try:
-                btns = page.locator(f"button:has-text('{kw}'), a:has-text('{kw}')")
-                for i in range(min(btns.count(), 6)):
-                    btn = btns.nth(i)
-                    if btn.is_visible():
-                        disabled = btn.get_attribute("disabled")
-                        cls = (btn.get_attribute("class") or "").lower()
-                        if disabled is None and "disabled" not in cls and "sold" not in cls and "out" not in cls:
-                            has_active_btn = True
-                            break
-            except Exception:
-                pass
-            if has_active_btn:
-                break
+    c_text = container.get_text(" ")
+    price = extract_price_from_text(c_text, min_p, max_p)
 
-    if has_active_btn:
-        return price, True, "✅ 真現貨 (可落單/自取)", ""
-    return price, False, "❌ 暫時無貨 / 需確認", ""
+    # Check if main container explicitly says out of stock
+    if any(k in c_text for k in ["暫時缺貨", "缺貨中", "已售罄", "Out of stock", "Sold Out"]):
+        return price, False, "❌ 暫時無貨", ""
+
+    return price, False, "🔗 請點擊直達頁面查看", "無法自動確認庫存"
 
 
 def fetch_http(url):
