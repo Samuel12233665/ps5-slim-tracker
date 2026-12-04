@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03 17:27",
-  "prev_updated_at": "2026-12-03 07:03",
+  "updated_at": "2026-12-04 18:21",
+  "prev_updated_at": "2026-12-03 17:27",
   "models": {
     "slim_digital": {
       "id": "slim_digital",
@@ -11,15 +11,15 @@
         {
           "store": "Sony Store 官方網店",
           "type": "官方直營",
-          "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
-          "is_available": false,
-          "price": null,
+          "status": "✅ 真現貨 (可落單/自取)",
+          "is_available": true,
+          "price": 4730,
           "prev_price": null,
           "msrp": 4257,
-          "premium": null,
+          "premium": 473,
           "last_diff": null,
           "url": "https://www.sony.com.hk/product/details/productpage.jsp?modelCode=27446186&lang=zh",
-          "note": "HTTP 403 防爬蟲攔截"
+          "note": ""
         },
         {
           "store": "豐澤 Fortress",
@@ -50,32 +50,45 @@
         {
           "store": "友和 YOHO",
           "type": "大型連鎖 (網購/門市)",
-          "status": "❌ 暫時無貨",
-          "is_available": false,
-          "price": 5780,
+          "status": "✅ 真現貨 (可落單)",
+          "is_available": true,
+          "price": 6580,
           "prev_price": 5780,
           "msrp": 4257,
-          "premium": 1523,
-          "last_diff": 0,
+          "premium": 2323,
+          "last_diff": 800,
           "url": "https://www.yohohongkong.com/zh-hk/product/400737-%E7%B4%A2%E5%B0%BC-Sony-PlayStation-5-Slim-%E6%95%B8%E4%BD%8D%E7%89%88%E9%81%8A%E6%88%B2%E4%B8%BB%E6%A9%9F-CFI-2118B01-825GB-%E6%96%B0%E5%8C%85%E8%A3%9D-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8",
           "note": ""
         },
         {
           "store": "OpenShop (2000Fun)",
           "type": "電玩連鎖 (網購/門市)",
-          "status": "❌ 暫時無貨",
-          "is_available": false,
-          "price": 4899,
-          "prev_price": 5230,
+          "status": "✅ 真現貨 (可落單/自取)",
+          "is_available": true,
+          "price": 5680,
+          "prev_price": 4899,
           "msrp": 4257,
-          "premium": 642,
-          "last_diff": -331,
+          "premium": 1423,
+          "last_diff": 781,
           "url": "https://www.openshop.com.hk/product/30070",
           "note": ""
         },
         {
           "store": "BuyGame2",
           "type": "電玩專賣 (網購/門市)",
+          "status": "❌ 暫時無貨",
+          "is_available": false,
+          "price": 5799,
+          "prev_price": null,
+          "msrp": 4257,
+          "premium": 1542,
+          "last_diff": null,
+          "url": "https://www.buygame2.com/products/ps5-%E8%96%84%E7%89%88%E4%B8%BB%E6%A9%9F-%E6%95%B8%E7%A2%BC%E4%B8%8B%E8%BC%89%E7%89%88-825gb-%E9%A6%99%E6%B8%AF%E7%89%88-46450",
+          "note": ""
+        },
+        {
+          "store": "Price.com.hk (全港格價)",
+          "type": "行/水貨格價參考",
           "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
           "is_available": false,
           "price": null,
@@ -83,21 +96,8 @@
           "msrp": 4257,
           "premium": null,
           "last_diff": null,
-          "url": "https://www.buygame2.com/products/ps5-%E8%96%84%E7%89%88%E4%B8%BB%E6%A9%9F-%E6%95%B8%E7%A2%BC%E4%B8%8B%E8%BC%89%E7%89%88-825gb-%E9%A6%99%E6%B8%AF%E7%89%88-46450",
-          "note": "HTTP 429 防爬蟲攔截"
-        },
-        {
-          "store": "Price.com.hk (全港格價)",
-          "type": "行/水貨格價參考",
-          "status": "📊 參考格價 (行/水貨)",
-          "is_available": true,
-          "price": 5580,
-          "prev_price": null,
-          "msrp": 4257,
-          "premium": 1323,
-          "last_diff": null,
           "url": "https://www.price.com.hk/product.php?p=602970",
-          "note": "報價範圍 HK$5,580 - HK$6,880（16 間商戶）"
+          "note": "HTTP 403 防爬蟲攔截"
         }
       ],
       "history": [
@@ -281,6 +281,18 @@
             "BuyGame2": null,
             "Price.com.hk (全港格價)": 5580
           }
+        },
+        {
+          "time": "2026-12-04 18:21",
+          "prices": {
+            "Sony Store 官方網店": 4730,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 6580,
+            "OpenShop (2000Fun)": 5680,
+            "BuyGame2": 5799,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -332,41 +344,41 @@
         {
           "store": "友和 YOHO",
           "type": "大型連鎖 (網購/門市)",
-          "status": "❌ 暫時無貨",
-          "is_available": false,
-          "price": 6380,
-          "prev_price": null,
+          "status": "✅ 真現貨 (可落單)",
+          "is_available": true,
+          "price": 7280,
+          "prev_price": 6380,
           "msrp": 4730,
-          "premium": 1650,
-          "last_diff": null,
+          "premium": 2550,
+          "last_diff": 900,
           "url": "https://www.yohohongkong.com/zh-hk/product/111667-%E7%B4%A2%E5%B0%BC-Sony-PlayStation-5-Slim-%E5%85%89%E7%A2%9F%E6%A9%9F%E7%89%88%E9%81%8A%E6%88%B2%E4%B8%BB%E6%A9%9F-%E6%90%AD%E8%BC%89Ultra-HD-Blu-ray-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8",
           "note": ""
         },
         {
           "store": "OpenShop (2000Fun)",
           "type": "電玩連鎖 (網購/門市)",
-          "status": "❌ 暫時無貨",
-          "is_available": false,
-          "price": 5499,
-          "prev_price": null,
+          "status": "✅ 真現貨 (可落單/自取)",
+          "is_available": true,
+          "price": 6480,
+          "prev_price": 5499,
           "msrp": 4730,
-          "premium": 769,
-          "last_diff": null,
+          "premium": 1750,
+          "last_diff": 981,
           "url": "https://www.openshop.com.hk/product/30065",
           "note": ""
         },
         {
           "store": "Price.com.hk (全港格價)",
           "type": "行/水貨格價參考",
-          "status": "📊 參考格價 (行/水貨)",
-          "is_available": true,
-          "price": 5980,
+          "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
+          "is_available": false,
+          "price": null,
           "prev_price": null,
           "msrp": 4730,
-          "premium": 1250,
+          "premium": null,
           "last_diff": null,
           "url": "https://www.price.com.hk/product.php?p=602959",
-          "note": "報價範圍 HK$5,980 - HK$7,250（15 間商戶）"
+          "note": "HTTP 403 防爬蟲攔截"
         }
       ],
       "history": [
@@ -379,6 +391,17 @@
             "友和 YOHO": 6380,
             "OpenShop (2000Fun)": 5499,
             "Price.com.hk (全港格價)": 5980
+          }
+        },
+        {
+          "time": "2026-12-04 18:21",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 7280,
+            "OpenShop (2000Fun)": 6480,
+            "Price.com.hk (全港格價)": null
           }
         }
       ]
@@ -405,7 +428,7 @@
         {
           "store": "豐澤 Fortress",
           "type": "大型連鎖 (搜尋實時抓價)",
-          "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
+          "status": "❌ 暫時無貨 / 需確認",
           "is_available": false,
           "price": null,
           "prev_price": null,
@@ -413,7 +436,7 @@
           "premium": null,
           "last_diff": null,
           "url": "https://www.fortress.com.hk/zh-hk/search/?text=PlayStation+5+Pro",
-          "note": "HTTP 403 防爬蟲攔截"
+          "note": ""
         },
         {
           "store": "百老匯 Broadway",
@@ -434,16 +457,29 @@
           "status": "❌ 暫時無貨",
           "is_available": false,
           "price": 10999,
-          "prev_price": null,
+          "prev_price": 10999,
           "msrp": 6502,
           "premium": 4497,
-          "last_diff": null,
+          "last_diff": 0,
           "url": "https://www.openshop.com.hk/product/37069",
           "note": ""
         },
         {
           "store": "BuyGame2",
           "type": "電玩專賣 (網購/門市)",
+          "status": "❌ 暫時無貨",
+          "is_available": false,
+          "price": 5499,
+          "prev_price": null,
+          "msrp": 6502,
+          "premium": -1003,
+          "last_diff": null,
+          "url": "https://www.buygame2.com/products/ps5-pro-2tb-%E4%B8%BB%E6%A9%9F-%E6%95%B8%E7%A2%BC%E4%B8%8B%E8%BC%89%E7%89%88-%E9%A6%99%E6%B8%AF%E7%89%88-44087",
+          "note": ""
+        },
+        {
+          "store": "Price.com.hk (全港格價)",
+          "type": "行/水貨格價參考",
           "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
           "is_available": false,
           "price": null,
@@ -451,21 +487,8 @@
           "msrp": 6502,
           "premium": null,
           "last_diff": null,
-          "url": "https://www.buygame2.com/products/ps5-pro-2tb-%E4%B8%BB%E6%A9%9F-%E6%95%B8%E7%A2%BC%E4%B8%8B%E8%BC%89%E7%89%88-%E9%A6%99%E6%B8%AF%E7%89%88-44087",
-          "note": "HTTP 429 防爬蟲攔截"
-        },
-        {
-          "store": "Price.com.hk (全港格價)",
-          "type": "行/水貨格價參考",
-          "status": "📊 參考格價 (行/水貨)",
-          "is_available": true,
-          "price": 12380,
-          "prev_price": null,
-          "msrp": 6502,
-          "premium": 5878,
-          "last_diff": null,
           "url": "https://www.price.com.hk/product.php?p=638498",
-          "note": "報價範圍 HK$12,380 - HK$14,800（13 間商戶）"
+          "note": "HTTP 403 防爬蟲攔截"
         }
       ],
       "history": [
@@ -478,6 +501,17 @@
             "OpenShop (2000Fun)": 10999,
             "BuyGame2": null,
             "Price.com.hk (全港格價)": 12380
+          }
+        },
+        {
+          "time": "2026-12-04 18:21",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "OpenShop (2000Fun)": 10999,
+            "BuyGame2": 5499,
+            "Price.com.hk (全港格價)": null
           }
         }
       ]
