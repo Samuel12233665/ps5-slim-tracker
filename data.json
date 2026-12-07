@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07 06:37",
-  "prev_updated_at": "2026-12-06 17:11",
+  "updated_at": "2026-12-07 18:13",
+  "prev_updated_at": "2026-12-07 06:37",
   "models": {
     "slim_digital": {
       "id": "slim_digital",
@@ -50,8 +50,8 @@
         {
           "store": "友和 YOHO",
           "type": "大型連鎖 (網購/門市)",
-          "status": "✅ 真現貨 (可落單)",
-          "is_available": true,
+          "status": "❌ 暫時無貨",
+          "is_available": false,
           "price": 6580,
           "prev_price": 6580,
           "msrp": 4257,
@@ -377,6 +377,18 @@
             "BuyGame2": 5799,
             "Price.com.hk (全港格價)": null
           }
+        },
+        {
+          "time": "2026-12-07 18:13",
+          "prices": {
+            "Sony Store 官方網店": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 6580,
+            "OpenShop (2000Fun)": 5980,
+            "BuyGame2": 5799,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -564,6 +576,17 @@
             "OpenShop (2000Fun)": 6480,
             "Price.com.hk (全港格價)": null
           }
+        },
+        {
+          "time": "2026-12-07 18:13",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 7280,
+            "OpenShop (2000Fun)": 6480,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -743,6 +766,17 @@
         },
         {
           "time": "2026-12-07 06:37",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "OpenShop (2000Fun)": 10999,
+            "BuyGame2": null,
+            "Price.com.hk (全港格價)": null
+          }
+        },
+        {
+          "time": "2026-12-07 18:13",
           "prices": {
             "PlayStation 香港官網": null,
             "豐澤 Fortress": null,
