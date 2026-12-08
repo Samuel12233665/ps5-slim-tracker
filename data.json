@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08 12:46",
-  "prev_updated_at": "2026-12-08 00:14",
+  "updated_at": "2026-12-08 18:36",
+  "prev_updated_at": "2026-12-08 12:46",
   "models": {
     "slim_digital": {
       "id": "slim_digital",
@@ -50,15 +50,15 @@
         {
           "store": "友和 YOHO",
           "type": "大型連鎖 (網購/門市)",
-          "status": "❌ 暫時無貨",
+          "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
           "is_available": false,
-          "price": 6580,
+          "price": null,
           "prev_price": 6580,
           "msrp": 4257,
-          "premium": 2323,
+          "premium": null,
           "last_diff": 0,
           "url": "https://www.yohohongkong.com/zh-hk/product/400737-%E7%B4%A2%E5%B0%BC-Sony-PlayStation-5-Slim-%E6%95%B8%E4%BD%8D%E7%89%88%E9%81%8A%E6%88%B2%E4%B8%BB%E6%A9%9F-CFI-2118B01-825GB-%E6%96%B0%E5%8C%85%E8%A3%9D-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8",
-          "note": ""
+          "note": "HTTP 403 防爬蟲攔截"
         },
         {
           "store": "OpenShop (2000Fun)",
@@ -413,6 +413,18 @@
             "BuyGame2": 5799,
             "Price.com.hk (全港格價)": null
           }
+        },
+        {
+          "time": "2026-12-08 18:36",
+          "prices": {
+            "Sony Store 官方網店": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": null,
+            "OpenShop (2000Fun)": 5980,
+            "BuyGame2": 5799,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -464,15 +476,15 @@
         {
           "store": "友和 YOHO",
           "type": "大型連鎖 (網購/門市)",
-          "status": "✅ 真現貨 (可落單)",
-          "is_available": true,
-          "price": 7280,
+          "status": "🛡️ 網站防爬蟲攔截 (請直達查看)",
+          "is_available": false,
+          "price": null,
           "prev_price": 7280,
           "msrp": 4730,
-          "premium": 2550,
+          "premium": null,
           "last_diff": 0,
           "url": "https://www.yohohongkong.com/zh-hk/product/111667-%E7%B4%A2%E5%B0%BC-Sony-PlayStation-5-Slim-%E5%85%89%E7%A2%9F%E6%A9%9F%E7%89%88%E9%81%8A%E6%88%B2%E4%B8%BB%E6%A9%9F-%E6%90%AD%E8%BC%89Ultra-HD-Blu-ray-%E9%A6%99%E6%B8%AF%E8%A1%8C%E8%B2%A8",
-          "note": ""
+          "note": "HTTP 403 防爬蟲攔截"
         },
         {
           "store": "OpenShop (2000Fun)",
@@ -630,6 +642,17 @@
             "豐澤 Fortress": null,
             "百老匯 Broadway": null,
             "友和 YOHO": 7280,
+            "OpenShop (2000Fun)": 6480,
+            "Price.com.hk (全港格價)": null
+          }
+        },
+        {
+          "time": "2026-12-08 18:36",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": null,
             "OpenShop (2000Fun)": 6480,
             "Price.com.hk (全港格價)": null
           }
@@ -845,6 +868,17 @@
         },
         {
           "time": "2026-12-08 12:46",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "OpenShop (2000Fun)": 10999,
+            "BuyGame2": null,
+            "Price.com.hk (全港格價)": null
+          }
+        },
+        {
+          "time": "2026-12-08 18:36",
           "prices": {
             "PlayStation 香港官網": null,
             "豐澤 Fortress": null,
