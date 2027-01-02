@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02 05:56",
-  "prev_updated_at": "2027-01-01 16:43",
+  "updated_at": "2027-01-02 16:05",
+  "prev_updated_at": "2027-01-02 05:56",
   "models": {
     "slim_digital": {
       "id": "slim_digital",
@@ -1025,6 +1025,18 @@
             "BuyGame2": 5799,
             "Price.com.hk (全港格價)": null
           }
+        },
+        {
+          "time": "2027-01-02 16:05",
+          "prices": {
+            "Sony Store 官方網店": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 6580,
+            "OpenShop (2000Fun)": 5980,
+            "BuyGame2": 5799,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -1806,6 +1818,17 @@
             "OpenShop (2000Fun)": 6480,
             "Price.com.hk (全港格價)": null
           }
+        },
+        {
+          "time": "2027-01-02 16:05",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
+            "百老匯 Broadway": null,
+            "友和 YOHO": 7280,
+            "OpenShop (2000Fun)": 6480,
+            "Price.com.hk (全港格價)": null
+          }
         }
       ]
     },
@@ -1833,10 +1856,10 @@
           "type": "大型連鎖 (搜尋實時抓價)",
           "status": "🔗 請點擊直達頁面查看",
           "is_available": false,
-          "price": 6502,
+          "price": null,
           "prev_price": null,
           "msrp": 6502,
-          "premium": 0,
+          "premium": null,
           "last_diff": null,
           "url": "https://www.fortress.com.hk/zh-hk/search/?text=PlayStation+5+Pro",
           "note": "無法自動確認庫存"
@@ -2582,6 +2605,17 @@
           "prices": {
             "PlayStation 香港官網": null,
             "豐澤 Fortress": 6502,
+            "百老匯 Broadway": null,
+            "OpenShop (2000Fun)": 10999,
+            "BuyGame2": null,
+            "Price.com.hk (全港格價)": null
+          }
+        },
+        {
+          "time": "2027-01-02 16:05",
+          "prices": {
+            "PlayStation 香港官網": null,
+            "豐澤 Fortress": null,
             "百老匯 Broadway": null,
             "OpenShop (2000Fun)": 10999,
             "BuyGame2": null,
